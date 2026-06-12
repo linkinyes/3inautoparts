@@ -1,0 +1,470 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String?
+  role      UserRole  @default(CUSTOMER)
+  password  String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  inquiries Inquiry[]
+
+  @@map("users")
+}
+
+model Product {
+  id                  String               @id @default(cuid())
+  oem                 String               @unique
+  oemNormalized       String?              @map("oem_normalized")
+  name                String
+  description         String?
+  category            String?
+  brand               String?
+  imageUrl            String?              @map("image_url")
+  price               Float?
+  stock               Int                  @default(0)
+  createdAt           DateTime             @default(now()) @map("created_at")
+  updatedAt           DateTime             @updatedAt @map("updated_at")
+  priceVisible        Boolean              @default(true) @map("price_visible")
+  qualityGrade        QualityGrade         @default(AFTERMARKET) @map("quality_grade")
+  weightKg            Float?               @map("weight_kg")
+  lengthCm            Float?               @map("length_cm")
+  widthCm             Float?               @map("width_cm")
+  heightCm            Float?               @map("height_cm")
+  moq                 Int                  @default(1)
+  warrantyMonths      Int?                 @map("warranty_months")
+  videoUrl            String?              @map("video_url")
+  completenessScore   Int?                 @map("completeness_score")
+  inquiries           Inquiry[]
+  partCrossReferences PartCrossReference[] @relation("ProductCrossRefs")
+  partGroupMappings   PartGroupMapping[]
+  images              ProductImage[]
+  supplierProducts    SupplierProduct[]
+  orderItems          OrderItem[]
+  certificates        ProductCertificate[]
+  descriptionsI18n    ProductDescriptionI18n[]
+
+  @@index([brand])
+  @@index([category])
+  @@index([oemNormalized])
+  @@map("products")
+}
+
+model PartGroup {
+  id        String             @id @default(cuid())
+  parentId  String?            @map("parent_id")
+  level     Int                @default(1)
+  system    String
+  subsystem String?
+  groupCode String             @unique @map("group_code")
+  groupName String             @map("group_name")
+  imageUrl  String?            @map("image_url")
+  sortOrder Int                @default(0) @map("sort_order")
+  createdAt DateTime           @default(now()) @map("created_at")
+  updatedAt DateTime           @updatedAt @map("updated_at")
+  mappings  PartGroupMapping[]
+  parent    PartGroup?         @relation("PartGroupTree", fields: [parentId], references: [id])
+  children  PartGroup[]        @relation("PartGroupTree")
+
+  @@map("part_groups")
+}
+
+model PartGroupMapping {
+  id          String    @id @default(cuid())
+  partGroupId String    @map("part_group_id")
+  productId   String    @map("product_id")
+  isPrimary   Boolean   @default(false) @map("is_primary")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  partGroup   PartGroup @relation(fields: [partGroupId], references: [id])
+  product     Product   @relation(fields: [productId], references: [id])
+
+  @@unique([partGroupId, productId])
+  @@map("part_group_mappings")
+}
+
+model VinModel {
+  id         String   @id @default(cuid())
+  brand      String
+  model      String
+  year       Int
+  vdsPattern String   @unique @map("vds_pattern")
+  engineCode String?  @map("engine_code")
+  bodyStyle  String?  @map("body_style")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("vin_models")
+}
+
+model PartCrossReference {
+  id               String   @id @default(cuid())
+  productId        String   @map("product_id")
+  crossOem         String   @map("cross_oem")
+  crossBrand       String   @map("cross_brand")
+  crossDescription String?  @map("cross_description")
+  compatibility    String?
+  createdAt        DateTime @default(now()) @map("created_at")
+  product          Product  @relation("ProductCrossRefs", fields: [productId], references: [id])
+
+  @@unique([productId, crossOem])
+  @@map("part_cross_references")
+}
+
+model PartApiCache {
+  id        String   @id @default(cuid())
+  vin       String
+  partOem   String   @map("part_oem")
+  apiSource String   @map("api_source")
+  response  String
+  cachedAt  DateTime @default(now()) @map("cached_at")
+  ttl       Int      @default(86400)
+
+  @@index([vin, partOem])
+  @@map("part_api_cache")
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String   @map("product_id")
+  url       String
+  isPrimary Boolean  @default(false) @map("is_primary")
+  sortOrder Int      @default(0) @map("sort_order")
+  product   Product  @relation(fields: [productId], references: [id])
+
+  @@index([productId])
+  @@map("product_images")
+}
+
+model SupplierProduct {
+  id           String   @id @default(cuid())
+  productId    String   @map("product_id")
+  supplierId   String   @map("supplier_id")
+  costPrice    Float    @map("cost_price")
+  currency     String   @default("CNY")
+  stockQty     Int      @default(0) @map("stock_qty")
+  leadTimeDays Int      @default(7) @map("lead_time_days")
+  isPreferred  Boolean  @default(false) @map("is_preferred")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  product      Product  @relation(fields: [productId], references: [id])
+  supplier     Supplier @relation(fields: [supplierId], references: [id])
+
+  @@unique([productId, supplierId])
+  @@index([supplierId])
+  @@map("supplier_products")
+}
+model Order {
+  id              String       @id @default(cuid())
+  userId          String       @map("user_id")
+  inquiryId       String?      @map("inquiry_id")
+  status          OrderStatus  @default(PENDING)
+  totalAmount     Float        @map("total_amount")
+  currency        String       @default("CNY")
+  shippingAddress String?      @map("shipping_address")
+  notes           String?
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+  items           OrderItem[]
+  shipments       Shipment[]
+  inquiry         Inquiry?     @relation(fields: [inquiryId], references: [id])
+
+  @@index([userId])
+  @@index([inquiryId])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id         String         @id @default(cuid())
+  orderId    String         @map("order_id")
+  productId  String         @map("product_id")
+  supplierId String         @map("supplier_id")
+  quantity   Int            @default(1)
+  unitPrice  Float          @map("unit_price")
+  totalPrice Float          @map("total_price")
+  order      Order          @relation(fields: [orderId], references: [id])
+  product    Product        @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+model Shipment {
+  id             String         @id @default(cuid())
+  orderId        String         @map("order_id")
+  trackingNumber String?        @map("tracking_number")
+  carrier        String?
+  status         ShipmentStatus @default(PREPARING)
+  shippedAt      DateTime?      @map("shipped_at")
+  deliveredAt    DateTime?      @map("delivered_at")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+  order          Order          @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+  @@map("shipments")
+}
+
+model Inquiry {
+  id          String         @id @default(cuid())
+  userId      String?        @map("user_id")
+  vin         String?
+  partOem     String?        @map("part_oem")
+  quantity    Int            @default(1)
+  status      InquiryStatus  @default(PENDING)
+  notes       String?
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+  merchantId  String?        @map("merchant_id")
+  quotedAt    DateTime?      @map("quoted_at")
+  quotedPrice Float?         @map("quoted_price")
+  product     Product?       @relation(fields: [partOem], references: [oem])
+  user        User?          @relation(fields: [userId], references: [id])
+  quotes      InquiryQuote[]
+  orders      Order[]
+
+  @@index([vin])
+  @@index([partOem])
+  @@index([merchantId])
+  @@index([status])
+  @@map("inquiries")
+}
+
+model Supplier {
+  id               String             @id @default(cuid())
+  name             String
+  company          String?
+  email            String             @unique
+  passwordHash     String?            @map("password_hash")
+  phone            String?
+  country          String?
+  createdAt        DateTime           @default(now()) @map("created_at")
+  updatedAt        DateTime           @updatedAt @map("updated_at")
+  quotes           InquiryQuote[]
+  supplierProducts SupplierProduct[]
+
+  @@map("suppliers")
+}
+
+model InquiryQuote {
+  id            String   @id @default(cuid())
+  inquiryId     String   @map("inquiry_id")
+  supplierId    String   @map("supplier_id")
+  price         Float
+  currency      String   @default("CNY")
+  stockQuantity Int      @default(0) @map("stock_quantity")
+  leadTimeDays  Int      @default(7) @map("lead_time_days")
+  notes         String?
+  status        String   @default("ACTIVE")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+  inquiry       Inquiry  @relation(fields: [inquiryId], references: [id])
+  supplier      Supplier @relation(fields: [supplierId], references: [id])
+
+  @@index([inquiryId])
+  @@index([supplierId])
+  @@map("inquiry_quotes")
+}
+model ProductCertificate {
+  id        String    @id @default(cuid())
+  productId String    @map("product_id")
+  type      String
+  fileUrl   String    @map("file_url")
+  issuedBy  String?   @map("issued_by")
+  issuedAt  DateTime? @map("issued_at")
+  expiresAt DateTime? @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  product   Product   @relation(fields: [productId], references: [id])
+
+  @@index([productId])
+  @@map("product_certificates")
+}
+
+model ProductDescriptionI18n {
+  id          String   @id @default(cuid())
+  productId   String   @map("product_id")
+  locale      String
+  description String
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  product     Product  @relation(fields: [productId], references: [id])
+
+  @@unique([productId, locale])
+  @@index([productId])
+  @@map("product_descriptions_i18n")
+}
+
+model Article {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  title         String
+  summary       String?
+  content       String
+  coverImage    String?         @map("cover_image")
+  category      ArticleCategory
+  locale        String          @default("zh")
+  author        String?
+  tags          String[]
+  isFeatured    Boolean         @default(false) @map("is_featured")
+  isPublished   Boolean         @default(false) @map("is_published")
+  publishedAt   DateTime?       @map("published_at")
+  viewCount     Int             @default(0) @map("view_count")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+
+  @@index([category, isPublished, publishedAt(sort: Desc)])
+  @@map("articles")
+}
+
+model VehicleListing {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  brand         String
+  modelName     String      @map("model_name")
+  year          Int
+  type          VehicleType
+  price         Float?
+  currency      String      @default("CNY")
+  mileage       Int?
+  exteriorColor String?     @map("exterior_color")
+  interiorColor String?     @map("interior_color")
+  batteryRange  Int?        @map("battery_range")
+  batterySize   Float?      @map("battery_size")
+  motorType     String?     @map("motor_type")
+  images        String[]
+  description   String?
+  isPublished   Boolean     @default(false) @map("is_published")
+  dealerId      String?     @map("dealer_id")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  @@index([type, isPublished])
+  @@map("vehicle_listings")
+}
+
+model FeaturedBrand {
+  id        String   @id @default(cuid())
+  brandName String   @unique @map("brand_name")
+  logoUrl   String?  @map("logo_url")
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+
+  @@map("featured_brands")
+}
+
+enum UserRole {
+  ADMIN
+  MERCHANT
+  CUSTOMER
+}
+
+enum InquiryStatus {
+  PENDING
+  PROCESSING
+  QUOTED
+  SHIPPED
+  COMPLETED
+  CANCELLED
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum ShipmentStatus {
+  PREPARING
+  IN_TRANSIT
+  DELIVERED
+  RETURNED
+}
+
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum QualityGrade {
+  GENUINE
+  OEM_QUALITY
+  AFTERMARKET
+  ECONOMY
+  USED
+}
+
+model Notification {
+  id        String             @id @default(cuid())
+  type      String             // "NEW_INQUIRY", "QUOTE_RECEIVED", "ORDER_SHIPPED"
+  recipient String             // supplier email or identifier
+  subject   String
+  content   String
+  status    NotificationStatus @default(PENDING)
+  createdAt DateTime           @default(now()) @map("created_at")
+  sentAt    DateTime?          @map("sent_at")
+
+  @@index([recipient])
+  @@index([status])
+  @@map("notifications")
+}
+
+model SupplierApplication {
+  id                String            @id @default(cuid())
+  company           String
+  contactName       String            @map("contact_name")
+  email             String
+  phone             String
+  country           String?
+  website           String?
+  productCategories String?           @map("product_categories")
+  notes             String?
+  status            ApplicationStatus @default(PENDING)
+  reviewedBy        String?           @map("reviewed_by")
+  reviewedAt        DateTime?         @map("reviewed_at")
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([email])
+  @@map("supplier_applications")
+}
+
+// --- Phase 7: Supplier Portal ---
+// Added passwordHash to Supplier model below
+
+enum ArticleCategory {
+  LATEST_NEWS
+  BRAND_NEWS
+  MARKET_INSIGHTS
+  BATTERY_TECH
+  INDUSTRY_REPORT
+  EV_BASICS
+  BATTERY_SYSTEMS
+  MOTOR_SYSTEMS
+  REPAIR_GUIDES
+  VIDEO_LEARNING
+}
+
+enum VehicleType {
+  NEW_EV
+  USED_EV
+  EXPORT_EV
+}
