@@ -114,35 +114,35 @@ export default function ImportPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <h1 className="text-2xl font-bold text-white mb-2">产品批量导入</h1>
-        <p className="text-zinc-500 mb-8">上传 Excel (.xlsx) 文件，映射字段后批量导入产品数据</p>
+        <h1 className="text-2xl font-bold text-foreground mb-2">产品批量导入</h1>
+        <p className="text-muted-foreground mb-8">上传 Excel (.xlsx) 文件，映射字段后批量导入产品数据</p>
 
         {/* File Upload */}
-        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-8 mb-8">
+        <div className="rounded-2xl bg-card border border-border p-8 mb-8">
           <input ref={fileRef} type="file" accept=".xlsx,.xls" onChange={handleFileSelect}
-            className="block w-full text-sm text-zinc-400 file:mr-4 file:py-2 file:px-6 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-600 file:text-white hover:file:bg-blue-500 file:transition file:cursor-pointer" />
+            className="block w-full text-sm text-muted-foreground file:mr-4 file:py-2 file:px-6 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary file:text-primary-foreground hover:file:bg-blue-500 file:transition file:cursor-pointer" />
         </div>
 
         {/* Preview */}
         {preview.length > 0 && (
-          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 mb-8">
-            <h2 className="text-lg font-semibold text-white mb-4">数据预览（前 5 行）</h2>
+          <div className="rounded-2xl bg-card border border-border p-6 mb-8">
+            <h2 className="text-lg font-semibold text-foreground mb-4">数据预览（前 5 行）</h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-zinc-300">
+              <table className="w-full text-xs text-foreground">
                 <thead>
-                  <tr className="border-b border-zinc-800">
-                    <th className="text-left py-2 px-3 text-zinc-500">#</th>
+                  <tr className="border-b border-border">
+                    <th className="text-left py-2 px-3 text-muted-foreground">#</th>
                     {columns.map((c) => (
-                      <th key={c} className="text-left py-2 px-3 text-zinc-500">{c}</th>
+                      <th key={c} className="text-left py-2 px-3 text-muted-foreground">{c}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {preview.map((row, i) => (
-                    <tr key={i} className="border-b border-zinc-800/50">
-                      <td className="py-2 px-3 text-zinc-600">{i + 1}</td>
+                    <tr key={i} className="border-b border-border">
+                      <td className="py-2 px-3 text-muted-foreground">{i + 1}</td>
                       {columns.map((c) => (
                         <td key={c} className="py-2 px-3">{String(row[c] ?? "")}</td>
                       ))}
@@ -156,16 +156,16 @@ export default function ImportPage() {
 
         {/* Field Mapping */}
         {columns.length > 0 && (
-          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 mb-8">
-            <h2 className="text-lg font-semibold text-white mb-4">字段映射</h2>
+          <div className="rounded-2xl bg-card border border-border p-6 mb-8">
+            <h2 className="text-lg font-semibold text-foreground mb-4">字段映射</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {(["oem", "name", "brand", "category", "price", "description"] as const).map((field) => (
                 <div key={field}>
-                  <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                  <label className="block text-sm font-medium text-foreground mb-1.5">
                     {field === "oem" ? "OEM *" : field === "name" ? "名称 *" : field}
                   </label>
                   <select value={fieldMap[field]} onChange={(e) => setFieldMap((prev) => ({ ...prev, [field]: e.target.value }))}
-                    className="w-full h-10 rounded-lg bg-zinc-800 border border-zinc-700 px-3 text-sm text-zinc-100 focus:outline-hidden focus:ring-2 focus:ring-blue-500/50">
+                    className="w-full h-10 rounded-lg bg-card border border-border px-3 text-sm text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/50">
                     <option value="">-- 不映射 --</option>
                     {columns.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -176,7 +176,7 @@ export default function ImportPage() {
             </div>
 
             <button onClick={handleImport} disabled={importing || !fieldMap.oem || !fieldMap.name}
-              className="mt-6 px-8 py-3 rounded-xl bg-emerald-600 text-white font-medium hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer">
+              className="mt-6 px-8 py-3 rounded-xl bg-emerald-600 text-foreground font-medium hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer">
               {importing ? "导入中…" : `导入${preview.length >= 5 ? '（前5行为预览）' : ''}`}
             </button>
           </div>
@@ -184,20 +184,20 @@ export default function ImportPage() {
 
         {/* Import Result */}
         {result && (
-          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6">
-            <h2 className="text-lg font-semibold text-white mb-4">导入结果</h2>
+          <div className="rounded-2xl bg-card border border-border p-6">
+            <h2 className="text-lg font-semibold text-foreground mb-4">导入结果</h2>
             <div className="grid grid-cols-3 gap-4 mb-4">
-              <div className="rounded-lg bg-zinc-800 p-4 text-center">
-                <p className="text-2xl font-bold text-zinc-100">{result.total}</p>
-                <p className="text-xs text-zinc-500 mt-1">总行数</p>
+              <div className="rounded-lg bg-card p-4 text-center">
+                <p className="text-2xl font-bold text-muted-foreground">{result.total}</p>
+                <p className="text-xs text-muted-foreground mt-1">总行数</p>
               </div>
-              <div className="rounded-lg bg-zinc-800 p-4 text-center">
+              <div className="rounded-lg bg-card p-4 text-center">
                 <p className="text-2xl font-bold text-emerald-400">{result.created}</p>
-                <p className="text-xs text-zinc-500 mt-1">新建</p>
+                <p className="text-xs text-muted-foreground mt-1">新建</p>
               </div>
-              <div className="rounded-lg bg-zinc-800 p-4 text-center">
+              <div className="rounded-lg bg-card p-4 text-center">
                 <p className="text-2xl font-bold text-amber-400">{result.skipped}</p>
-                <p className="text-xs text-zinc-500 mt-1">跳过</p>
+                <p className="text-xs text-muted-foreground mt-1">跳过</p>
               </div>
             </div>
 

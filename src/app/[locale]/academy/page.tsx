@@ -91,29 +91,29 @@ export default async function AcademyPage() {
   };
 
   return (
-    <main className="min-h-screen bg-zinc-950">
+    <main className="min-h-screen bg-background">
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <Link href="/" className="hover:text-zinc-300 transition">
+        <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
+          <Link href="/" className="hover:text-foreground transition">
             首页
           </Link>
           <span>/</span>
-          <span className="text-zinc-300">技术学院</span>
+          <span className="text-foreground">技术学院</span>
         </nav>
 
-        <h1 className="text-3xl font-bold text-white mb-2">技术学院</h1>
-        <p className="text-zinc-500 mb-8">
+        <h1 className="text-3xl font-bold text-foreground mb-2">技术学院</h1>
+        <p className="text-muted-foreground mb-8">
           新能源汽车技术知识体系 — 从基础原理到维修实战
         </p>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-1 mb-8 border-b border-zinc-800">
+        <div className="flex flex-wrap gap-1 mb-8 border-b border-border">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.key}
               href={`/academy?category=${cat.key}`}
-              className="px-4 py-2.5 text-sm font-medium text-zinc-500 border-b-2 border-transparent hover:text-zinc-300 transition flex items-center gap-1.5"
+              className="px-4 py-2.5 text-sm font-medium text-muted-foreground border-b-2 border-transparent hover:text-foreground transition flex items-center gap-1.5"
             >
               <span>{cat.emoji}</span>
               <span>{cat.label}</span>
@@ -130,9 +130,9 @@ export default async function AcademyPage() {
                 <Link
                   key={article.id}
                   href={`/academy/${article.slug}`}
-                  className="group flex flex-col rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden hover:border-emerald-500/50 transition"
+                  className="group flex flex-col rounded-xl bg-card border border-border overflow-hidden hover:border-emerald-500/50 transition"
                 >
-                  <div className="relative h-44 bg-zinc-800 overflow-hidden">
+                  <div className="relative h-44 bg-card overflow-hidden">
                     {article.coverImage ? (
                       <Image
                         src={article.coverImage}
@@ -151,15 +151,15 @@ export default async function AcademyPage() {
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-600/10 px-2 py-0.5 rounded mb-2 self-start">
                       {emoji} {label}
                     </span>
-                    <h3 className="text-sm font-semibold text-white group-hover:text-emerald-400 transition line-clamp-2 mb-2">
+                    <h3 className="text-sm font-semibold text-foreground group-hover:text-emerald-400 transition line-clamp-2 mb-2">
                       {article.title}
                     </h3>
                     {article.summary && (
-                      <p className="text-xs text-zinc-500 line-clamp-2 mb-3">
+                      <p className="text-xs text-muted-foreground line-clamp-2 mb-3">
                         {article.summary}
                       </p>
                     )}
-                    <div className="mt-auto flex items-center gap-3 text-xs text-zinc-600 pt-2">
+                    <div className="mt-auto flex items-center gap-3 text-xs text-muted-foreground pt-2">
                       {article.author && <span>{article.author}</span>}
                       <span>{formatDate(article.publishedAt)}</span>
                     </div>
@@ -171,10 +171,10 @@ export default async function AcademyPage() {
         ) : (
           <div className="text-center py-20">
             <div className="text-4xl mb-4">📚</div>
-            <h3 className="text-lg font-medium text-zinc-400 mb-2">
+            <h3 className="text-lg font-medium text-muted-foreground mb-2">
               暂无学习内容
             </h3>
-            <p className="text-sm text-zinc-600">
+            <p className="text-sm text-muted-foreground">
               技术教程正在编写中，敬请期待
             </p>
           </div>

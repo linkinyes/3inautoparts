@@ -50,32 +50,32 @@ export default async function VehiclesPage() {
   });
 
   return (
-    <main className="min-h-screen bg-zinc-950">
+    <main className="min-h-screen bg-background">
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <Link href="/" className="hover:text-zinc-300 transition">
+        <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
+          <Link href="/" className="hover:text-foreground transition">
             首页
           </Link>
           <span>/</span>
-          <span className="text-zinc-300">整车市场</span>
+          <span className="text-foreground">整车市场</span>
         </nav>
 
-        <h1 className="text-3xl font-bold text-white mb-2">整车市场</h1>
-        <p className="text-zinc-500 mb-8">
+        <h1 className="text-3xl font-bold text-foreground mb-2">整车市场</h1>
+        <p className="text-muted-foreground mb-8">
           全球新能源汽车在线选购、二手车交易及出口服务
         </p>
 
         {/* Type tabs */}
-        <div className="flex gap-1 mb-8 border-b border-zinc-800">
+        <div className="flex gap-1 mb-8 border-b border-border">
           {Object.entries(TYPE_LABELS).map(([key, label]) => (
             <Link
               key={key}
               href={`/vehicles?type=${key}`}
               className={`px-4 py-2.5 text-sm font-medium transition border-b-2 ${
                 false
-                  ? "text-blue-400 border-blue-400"
-                  : "text-zinc-500 border-transparent hover:text-zinc-300"
+                  ? "text-primary border-primary"
+                  : "text-muted-foreground border-transparent hover:text-foreground"
               }`}
             >
               {label}
@@ -89,10 +89,10 @@ export default async function VehiclesPage() {
               <Link
                 key={v.id}
                 href={`/vehicles/${v.slug}`}
-                className="group flex flex-col rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden hover:border-blue-500/50 transition"
+                className="group flex flex-col rounded-xl bg-card border border-border overflow-hidden hover:border-primary/50 transition"
               >
                 {/* Image */}
-                <div className="relative h-52 bg-zinc-800 overflow-hidden">
+                <div className="relative h-52 bg-card overflow-hidden">
                   {v.images?.[0] ? (
                     <Image
                       src={v.images[0]}
@@ -102,13 +102,13 @@ export default async function VehiclesPage() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-zinc-700">
+                    <div className="w-full h-full flex items-center justify-center text-foreground">
                       <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
                   )}
-                  <span className="absolute top-3 left-3 px-2 py-1 rounded text-xs font-medium bg-blue-600/80 text-white">
+                  <span className="absolute top-3 left-3 px-2 py-1 rounded text-xs font-medium bg-primary/80 text-foreground">
                     {TYPE_LABELS[v.type] || v.type}
                   </span>
                 </div>
@@ -116,29 +116,29 @@ export default async function VehiclesPage() {
                 {/* Info */}
                 <div className="p-4 flex flex-col flex-1">
                   <div className="flex items-start justify-between mb-1">
-                    <span className="text-xs text-zinc-500">{v.brand}</span>
-                    <span className="text-xs text-zinc-500">{v.year}</span>
+                    <span className="text-xs text-muted-foreground">{v.brand}</span>
+                    <span className="text-xs text-muted-foreground">{v.year}</span>
                   </div>
-                  <h3 className="text-base font-semibold text-white group-hover:text-blue-400 transition line-clamp-1 mb-2">
+                  <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition line-clamp-1 mb-2">
                     {v.modelName}
                   </h3>
                   {v.batteryRange ? (
-                    <p className="text-xs text-zinc-400 mb-2">
+                    <p className="text-xs text-muted-foreground mb-2">
                       续航 {v.batteryRange} km
                     </p>
                   ) : null}
                   {v.mileage ? (
-                    <p className="text-xs text-zinc-500 mb-1">
+                    <p className="text-xs text-muted-foreground mb-1">
                       {v.mileage.toLocaleString()} km
                     </p>
                   ) : null}
                   {v.price ? (
-                    <p className="mt-auto text-lg font-bold text-blue-400">
+                    <p className="mt-auto text-lg font-bold text-primary">
                       {v.currency === "USD" ? "$" : "¥"}
                       {v.price.toLocaleString()}
                     </p>
                   ) : (
-                    <p className="mt-auto text-sm text-zinc-600">价格面议</p>
+                    <p className="mt-auto text-sm text-muted-foreground">价格面议</p>
                   )}
                 </div>
               </Link>
@@ -146,24 +146,24 @@ export default async function VehiclesPage() {
           </div>
         ) : (
           <div className="text-center py-20">
-            <div className="text-zinc-600 mb-4">
+            <div className="text-muted-foreground mb-4">
               <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h3 className="text-lg font-medium text-zinc-400 mb-2">
+            <h3 className="text-lg font-medium text-muted-foreground mb-2">
               暂无整车信息，敬请期待
             </h3>
-            <p className="text-sm text-zinc-600 mb-6">
+            <p className="text-sm text-muted-foreground mb-6">
               我们的整车市场正在筹备中，欢迎订阅邮件获取上线通知
             </p>
             <div className="inline-flex gap-3">
               <input
                 type="email"
                 placeholder="输入邮箱地址"
-                className="px-4 py-2 rounded-lg bg-zinc-800 border border-zinc-700 text-white text-sm placeholder-zinc-500 w-56 focus:outline-none focus:border-blue-500"
+                className="px-4 py-2 rounded-lg bg-card border border-border text-foreground text-sm placeholder-muted-foreground w-56 focus:outline-none focus:border-primary"
               />
-              <button className="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-500 transition">
+              <button className="px-5 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary hover:brightness-90 transition">
                 订阅通知
               </button>
             </div>

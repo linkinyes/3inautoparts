@@ -84,29 +84,29 @@ export default async function NewsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-zinc-950">
+    <main className="min-h-screen bg-background">
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <Link href="/" className="hover:text-zinc-300 transition">
+        <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
+          <Link href="/" className="hover:text-foreground transition">
             首页
           </Link>
           <span>/</span>
-          <span className="text-zinc-300">新闻中心</span>
+          <span className="text-foreground">新闻中心</span>
         </nav>
 
-        <h1 className="text-3xl font-bold text-white mb-2">新闻中心</h1>
-        <p className="text-zinc-500 mb-8">
+        <h1 className="text-3xl font-bold text-foreground mb-2">新闻中心</h1>
+        <p className="text-muted-foreground mb-8">
           新能源汽车行业最新资讯与深度报道
         </p>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-1 mb-8 border-b border-zinc-800">
+        <div className="flex flex-wrap gap-1 mb-8 border-b border-border">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.key}
               href={`/news?category=${cat.key}`}
-              className="px-4 py-2.5 text-sm font-medium text-zinc-500 border-b-2 border-transparent hover:text-zinc-300 transition"
+              className="px-4 py-2.5 text-sm font-medium text-muted-foreground border-b-2 border-transparent hover:text-foreground transition"
             >
               {cat.label}
             </Link>
@@ -119,9 +119,9 @@ export default async function NewsPage() {
               <Link
                 key={article.id}
                 href={`/news/${article.slug}`}
-                className="group flex flex-col rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden hover:border-blue-500/50 transition"
+                className="group flex flex-col rounded-xl bg-card border border-border overflow-hidden hover:border-primary/50 transition"
               >
-                <div className="relative h-44 bg-zinc-800 overflow-hidden">
+                <div className="relative h-44 bg-card overflow-hidden">
                   {article.coverImage ? (
                     <Image
                       src={article.coverImage}
@@ -131,7 +131,7 @@ export default async function NewsPage() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-zinc-700">
+                    <div className="w-full h-full flex items-center justify-center text-foreground">
                       <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                       </svg>
@@ -139,18 +139,18 @@ export default async function NewsPage() {
                   )}
                 </div>
                 <div className="p-4 flex flex-col flex-1">
-                  <span className="inline-block text-xs font-medium text-blue-400 bg-blue-600/10 px-2 py-0.5 rounded mb-2 self-start">
+                  <span className="inline-block text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded mb-2 self-start">
                     {CATEGORY_LABELS[article.category] || article.category}
                   </span>
-                  <h3 className="text-sm font-semibold text-white group-hover:text-blue-400 transition line-clamp-2 mb-2">
+                  <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition line-clamp-2 mb-2">
                     {article.title}
                   </h3>
                   {article.summary && (
-                    <p className="text-xs text-zinc-500 line-clamp-2 mb-3">
+                    <p className="text-xs text-muted-foreground line-clamp-2 mb-3">
                       {article.summary}
                     </p>
                   )}
-                  <div className="mt-auto flex items-center gap-3 text-xs text-zinc-600 pt-2">
+                  <div className="mt-auto flex items-center gap-3 text-xs text-muted-foreground pt-2">
                     {article.author && <span>{article.author}</span>}
                     <span>{formatDate(article.publishedAt)}</span>
                   </div>
@@ -160,15 +160,15 @@ export default async function NewsPage() {
           </div>
         ) : (
           <div className="text-center py-20">
-            <div className="text-zinc-600 mb-4">
+            <div className="text-muted-foreground mb-4">
               <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
               </svg>
             </div>
-            <h3 className="text-lg font-medium text-zinc-400 mb-2">
+            <h3 className="text-lg font-medium text-muted-foreground mb-2">
               暂无新闻内容
             </h3>
-            <p className="text-sm text-zinc-600">新闻内容正在更新中，敬请期待</p>
+            <p className="text-sm text-muted-foreground">新闻内容正在更新中，敬请期待</p>
           </div>
         )}
       </div>

@@ -23,13 +23,10 @@ export function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-zinc-200 bg-white/80 backdrop-blur-md">
+    <nav className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-        <Link
-          href="/"
-          className="text-lg font-bold tracking-tight text-zinc-900"
-        >
-          EPC 平台
+        <Link href="/" className="flex items-center">
+          <img src="/logo.png" alt="BIN EV CAR & PARTS" className="h-8 w-auto" />
         </Link>
 
         <div className="hidden items-center gap-6 md:flex">
@@ -39,8 +36,8 @@ export function Navbar() {
               href={link.href}
               className={`text-sm font-medium transition-colors ${
                 pathname === link.href
-                  ? "text-blue-600"
-                  : "text-zinc-600 hover:text-zinc-900"
+                  ? "text-primary"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {link.label}
@@ -54,11 +51,11 @@ export function Navbar() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="搜索配件..."
-            className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
           />
           <button
             type="submit"
-            className="rounded-lg bg-blue-600 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+            className="rounded-lg bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary hover:brightness-90"
           >
             搜索
           </button>

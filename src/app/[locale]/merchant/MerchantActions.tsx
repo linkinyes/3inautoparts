@@ -87,10 +87,10 @@ export default function MerchantActions({ inquiry }: { inquiry: InquiryItem }) {
 
   const statusColors: Record<string, string> = {
     PENDING: "bg-amber-900/30 text-amber-400 border-amber-700",
-    PROCESSING: "bg-blue-900/30 text-blue-400 border-blue-700",
+    PROCESSING: "bg-blue-900/30 text-primary border-blue-700",
     QUOTED: "bg-emerald-900/30 text-emerald-400 border-emerald-700",
     SHIPPED: "bg-violet-900/30 text-violet-400 border-violet-700",
-    COMPLETED: "bg-zinc-700/50 text-zinc-400 border-zinc-600",
+    COMPLETED: "bg-muted text-muted-foreground border-border",
     CANCELLED: "bg-red-900/30 text-red-400 border-red-700",
   };
 
@@ -111,7 +111,7 @@ export default function MerchantActions({ inquiry }: { inquiry: InquiryItem }) {
       {currentStatus !== "QUOTED" && !showQuote && (
         <button
           onClick={() => setShowQuote(true)}
-          className="text-xs text-blue-400 hover:text-blue-300 transition cursor-pointer"
+          className="text-xs text-primary hover:text-primary transition cursor-pointer"
         >
           标记已报价
         </button>
@@ -126,25 +126,25 @@ export default function MerchantActions({ inquiry }: { inquiry: InquiryItem }) {
             onChange={(e) => setQuotedPrice(e.target.value)}
             min={0}
             step={0.01}
-            className="w-28 h-8 rounded-md bg-zinc-700 border border-zinc-600 px-2.5 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+            className="w-28 h-8 rounded-md bg-muted border border-border px-2.5 text-xs text-muted-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
           />
           <input
             type="text"
             placeholder="备注（可选）"
             value={quoteNotes}
             onChange={(e) => setQuoteNotes(e.target.value)}
-            className="w-36 h-8 rounded-md bg-zinc-700 border border-zinc-600 px-2.5 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+            className="w-36 h-8 rounded-md bg-muted border border-border px-2.5 text-xs text-muted-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
           />
           <button
             onClick={handleQuote}
             disabled={saving}
-            className="h-8 px-3 rounded-md bg-emerald-600 text-xs text-white font-medium hover:bg-emerald-500 disabled:opacity-50 transition cursor-pointer"
+            className="h-8 px-3 rounded-md bg-emerald-600 text-xs text-foreground font-medium hover:bg-emerald-500 disabled:opacity-50 transition cursor-pointer"
           >
             {saving ? "…" : "确认"}
           </button>
           <button
             onClick={() => setShowQuote(false)}
-            className="h-8 px-2 rounded-md text-xs text-zinc-400 hover:text-zinc-300 transition cursor-pointer"
+            className="h-8 px-2 rounded-md text-xs text-muted-foreground hover:text-foreground transition cursor-pointer"
           >
             取消
           </button>

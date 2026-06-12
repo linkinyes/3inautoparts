@@ -52,18 +52,18 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-zinc-950 border-t border-zinc-800">
+    <footer className="bg-background border-t border-border">
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
           {columns.map((col) => (
             <div key={col.title}>
-              <h3 className="text-sm font-semibold text-white mb-4">{col.title}</h3>
+              <h3 className="text-sm font-semibold text-foreground mb-4">{col.title}</h3>
               <ul className="space-y-2">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-zinc-500 hover:text-zinc-300 transition"
+                      className="text-sm text-muted-foreground hover:text-foreground transition"
                     >
                       {link.label}
                     </Link>
@@ -74,8 +74,8 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 pt-6 border-t border-zinc-800 text-center">
-          <p className="text-sm text-zinc-600">
+        <div className="mt-10 pt-6 border-t border-border text-center">
+          <p className="text-sm text-muted-foreground">
             &copy; 2026 EPC新能源汽车生态平台
           </p>
         </div>

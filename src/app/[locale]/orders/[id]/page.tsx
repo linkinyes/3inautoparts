@@ -98,15 +98,15 @@ export default function CustomerOrderDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
-        <p className="text-zinc-500">Loading...</p>
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-muted-foreground">Loading...</p>
       </div>
     );
   }
 
   if (error || !order) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <p className="text-red-400">{error || "Order not found"}</p>
       </div>
     );
@@ -117,24 +117,24 @@ export default function CustomerOrderDetailPage() {
     : STATUS_ORDER.indexOf(order.status);
 
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-4 py-16">
         {/* Back link */}
-        <a href="/orders" className="text-sm text-blue-400 hover:text-blue-300 transition mb-6 inline-block">
+        <a href="/orders" className="text-sm text-primary hover:text-primary transition mb-6 inline-block">
           &larr; Back to Orders
         </a>
 
         {/* Header */}
         <div className="flex flex-wrap items-center gap-4 mb-8">
-          <h1 className="text-2xl font-bold text-white">Order #{order.id.slice(0, 10)}</h1>
-          <span className={`inline-flex text-xs font-medium px-3 py-1 rounded-full text-white ${statusColors[order.status] || "bg-zinc-600"}`}>
+          <h1 className="text-2xl font-bold text-foreground">Order #{order.id.slice(0, 10)}</h1>
+          <span className={`inline-flex text-xs font-medium px-3 py-1 rounded-full text-foreground ${statusColors[order.status] || "bg-muted"}`}>
             {order.status}
           </span>
         </div>
 
         {/* Status Timeline */}
-        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 mb-8">
-          <h2 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-6">
+        <div className="rounded-2xl bg-card border border-border p-6 mb-8">
+          <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-6">
             Order Progress
           </h2>
 
@@ -146,7 +146,7 @@ export default function CustomerOrderDetailPage() {
           ) : (
             <div className="relative">
               {/* Connector line */}
-              <div className="absolute top-4 left-4 right-4 h-0.5 bg-zinc-800" style={{ width: "calc(100% - 32px)" }} />
+              <div className="absolute top-4 left-4 right-4 h-0.5 bg-card" style={{ width: "calc(100% - 32px)" }} />
 
               <div className="relative flex justify-between">
                 {STATUS_ORDER.map((step, idx) => {
@@ -157,11 +157,11 @@ export default function CustomerOrderDetailPage() {
                     <div key={step} className="flex flex-col items-center gap-2" style={{ flex: 1 }}>
                       <div
                         className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold z-10
-                          ${isCompleted ? statusColors[step] + " text-white" : "bg-zinc-800 text-zinc-500"}`}
+                          ${isCompleted ? statusColors[step] + " text-foreground" : "bg-card text-muted-foreground"}`}
                       >
                         {isCompleted ? "✓" : idx + 1}
                       </div>
-                      <span className={`text-xs ${isCurrent ? "text-white font-medium" : "text-zinc-500"}`}>
+                      <span className={`text-xs ${isCurrent ? "text-foreground font-medium" : "text-muted-foreground"}`}>
                         {STEP_LABELS[step]}
                       </span>
                     </div>
@@ -173,8 +173,8 @@ export default function CustomerOrderDetailPage() {
         </div>
 
         {/* Order Items */}
-        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 mb-8">
-          <h2 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4">
+        <div className="rounded-2xl bg-card border border-border p-6 mb-8">
+          <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">
             Items
           </h2>
 
@@ -182,10 +182,10 @@ export default function CustomerOrderDetailPage() {
             {order.items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between p-4 rounded-lg bg-zinc-800/50 border border-zinc-800"
+                className="flex items-center justify-between p-4 rounded-lg bg-card border border-border"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-zinc-700 flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
                     {item.product.imageUrl ? (
                       <Image
                         src={item.product.imageUrl}
@@ -195,23 +195,23 @@ export default function CustomerOrderDetailPage() {
                         className="w-full h-full object-cover rounded-lg"
                       />
                     ) : (
-                      <span className="text-zinc-500 text-xs">IMG</span>
+                      <span className="text-muted-foreground text-xs">IMG</span>
                     )}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-zinc-700 text-zinc-300">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-muted text-foreground">
                         {item.product.oem}
                       </span>
-                      <span className="text-sm font-medium text-zinc-200">
+                      <span className="text-sm font-medium text-muted-foreground">
                         {item.product.name}
                       </span>
                     </div>
                     {item.product.brand && (
-                      <p className="text-xs text-zinc-500 mt-1">{item.product.brand}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{item.product.brand}</p>
                     )}
                     {item.supplier && (
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-xs text-muted-foreground">
                         Supplier: {item.supplier.name}
                         {item.supplier.company ? ` (${item.supplier.company})` : ""}
                       </p>
@@ -220,11 +220,11 @@ export default function CustomerOrderDetailPage() {
                 </div>
 
                 <div className="text-right">
-                  <div className="text-sm text-zinc-300">
+                  <div className="text-sm text-foreground">
                     {order.currency === "CNY" ? "¥" : order.currency}
                     {item.unitPrice.toLocaleString()} x {item.quantity}
                   </div>
-                  <div className="text-base font-semibold text-white mt-0.5">
+                  <div className="text-base font-semibold text-foreground mt-0.5">
                     {order.currency === "CNY" ? "¥" : order.currency}
                     {item.totalPrice.toLocaleString()}
                   </div>
@@ -234,10 +234,10 @@ export default function CustomerOrderDetailPage() {
           </div>
 
           {/* Total */}
-          <div className="flex justify-end mt-4 pt-4 border-t border-zinc-800">
+          <div className="flex justify-end mt-4 pt-4 border-t border-border">
             <div className="text-right">
-              <div className="text-sm text-zinc-400">Total</div>
-              <div className="text-2xl font-bold text-white">
+              <div className="text-sm text-muted-foreground">Total</div>
+              <div className="text-2xl font-bold text-foreground">
                 {order.currency === "CNY" ? "¥" : order.currency}
                 {order.totalAmount.toLocaleString()}
               </div>
@@ -246,36 +246,36 @@ export default function CustomerOrderDetailPage() {
         </div>
 
         {/* Shipments */}
-        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 mb-8">
-          <h2 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4">
+        <div className="rounded-2xl bg-card border border-border p-6 mb-8">
+          <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">
             Shipments
           </h2>
 
           {order.shipments.length === 0 ? (
-            <p className="text-zinc-500 text-sm">No shipments yet</p>
+            <p className="text-muted-foreground text-sm">No shipments yet</p>
           ) : (
             <div className="space-y-3">
               {order.shipments.map((ship) => (
                 <div
                   key={ship.id}
-                  className="flex items-center justify-between p-4 rounded-lg bg-zinc-800/50 border border-zinc-800"
+                  className="flex items-center justify-between p-4 rounded-lg bg-card border border-border"
                 >
                   <div>
                     {ship.trackingNumber && (
-                      <p className="text-sm font-mono text-zinc-300">
+                      <p className="text-sm font-mono text-foreground">
                         {ship.trackingNumber}
                       </p>
                     )}
                     {ship.carrier && (
-                      <p className="text-xs text-zinc-500">{ship.carrier}</p>
+                      <p className="text-xs text-muted-foreground">{ship.carrier}</p>
                     )}
                   </div>
                   <div className="text-right">
-                    <span className={`inline-flex text-xs font-medium px-2.5 py-1 rounded-full text-white ${statusColors[ship.status] || "bg-zinc-600"}`}>
+                    <span className={`inline-flex text-xs font-medium px-2.5 py-1 rounded-full text-foreground ${statusColors[ship.status] || "bg-muted"}`}>
                       {ship.status}
                     </span>
                     {ship.shippedAt && (
-                      <p className="text-xs text-zinc-500 mt-1">
+                      <p className="text-xs text-muted-foreground mt-1">
                         Shipped: {new Date(ship.shippedAt).toLocaleDateString()}
                       </p>
                     )}
@@ -288,11 +288,11 @@ export default function CustomerOrderDetailPage() {
 
         {/* Order Info */}
         {order.notes && (
-          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6">
-            <h2 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+          <div className="rounded-2xl bg-card border border-border p-6">
+            <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-2">
               Notes
             </h2>
-            <p className="text-sm text-zinc-400">{order.notes}</p>
+            <p className="text-sm text-muted-foreground">{order.notes}</p>
           </div>
         )}
       </div>

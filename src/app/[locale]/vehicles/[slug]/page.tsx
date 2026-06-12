@@ -92,7 +92,7 @@ export default async function VehicleDetailPage({
   });
 
   return (
-    <main className="min-h-screen bg-zinc-950">
+    <main className="min-h-screen bg-background">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: carJsonLd }}
@@ -100,16 +100,16 @@ export default async function VehicleDetailPage({
 
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <Link href="/" className="hover:text-zinc-300 transition">
+        <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
+          <Link href="/" className="hover:text-foreground transition">
             首页
           </Link>
           <span>/</span>
-          <Link href="/vehicles" className="hover:text-zinc-300 transition">
+          <Link href="/vehicles" className="hover:text-foreground transition">
             整车市场
           </Link>
           <span>/</span>
-          <span className="text-zinc-300">
+          <span className="text-foreground">
             {vehicle.brand} {vehicle.modelName}
           </span>
         </nav>
@@ -117,7 +117,7 @@ export default async function VehicleDetailPage({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Image Gallery */}
           <div className="space-y-4">
-            <div className="relative aspect-[4/3] rounded-xl bg-zinc-800 overflow-hidden">
+            <div className="relative aspect-[4/3] rounded-xl bg-card overflow-hidden">
               {vehicle.images?.[0] ? (
                 <Image
                   src={vehicle.images[0]}
@@ -128,7 +128,7 @@ export default async function VehicleDetailPage({
                   priority
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-zinc-700">
+                <div className="w-full h-full flex items-center justify-center text-foreground">
                   <svg className="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M5 13l4 4L19 7" />
                   </svg>
@@ -140,7 +140,7 @@ export default async function VehicleDetailPage({
                 {vehicle.images.slice(1, 6).map((img, i) => (
                   <div
                     key={i}
-                    className="relative w-24 h-24 rounded-lg bg-zinc-800 overflow-hidden flex-shrink-0"
+                    className="relative w-24 h-24 rounded-lg bg-card overflow-hidden flex-shrink-0"
                   >
                     <Image
                       src={img}
@@ -157,27 +157,27 @@ export default async function VehicleDetailPage({
 
           {/* Specs & Info */}
           <div>
-            <span className="inline-block px-3 py-1 rounded text-sm font-medium bg-blue-600/20 text-blue-400 border border-blue-500/30 mb-3">
+            <span className="inline-block px-3 py-1 rounded text-sm font-medium bg-primary/20 text-primary border border-primary/30 mb-3">
               {TYPE_LABELS[vehicle.type] || vehicle.type}
             </span>
-            <h1 className="text-2xl lg:text-3xl font-bold text-white mb-1">
+            <h1 className="text-2xl lg:text-3xl font-bold text-foreground mb-1">
               {vehicle.brand} {vehicle.modelName}
             </h1>
-            <p className="text-zinc-500 mb-6">{vehicle.year} 年款</p>
+            <p className="text-muted-foreground mb-6">{vehicle.year} 年款</p>
 
             {vehicle.price ? (
               <div className="mb-6">
-                <p className="text-3xl font-bold text-blue-400">
+                <p className="text-3xl font-bold text-primary">
                   {vehicle.currency === "USD" ? "$" : "¥"}
                   {vehicle.price.toLocaleString()}
                 </p>
               </div>
             ) : (
-              <p className="text-zinc-600 mb-6">价格面议</p>
+              <p className="text-muted-foreground mb-6">价格面议</p>
             )}
 
             {/* Specs Table */}
-            <div className="rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden mb-6">
+            <div className="rounded-xl bg-card border border-border overflow-hidden mb-6">
               <table className="w-full text-sm">
                 <tbody>
                   <SpecRow label="品牌" value={vehicle.brand} />
@@ -226,16 +226,16 @@ export default async function VehicleDetailPage({
 
             {vehicle.description && (
               <div className="mb-6">
-                <h2 className="text-lg font-semibold text-white mb-3">
+                <h2 className="text-lg font-semibold text-foreground mb-3">
                   车辆描述
                 </h2>
-                <p className="text-zinc-400 text-sm leading-relaxed whitespace-pre-wrap">
+                <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-wrap">
                   {vehicle.description}
                 </p>
               </div>
             )}
 
-            <button className="w-full sm:w-auto px-8 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-500 transition">
+            <button className="w-full sm:w-auto px-8 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover:bg-primary hover:brightness-90 transition">
               联系经销商
             </button>
           </div>
@@ -247,9 +247,9 @@ export default async function VehicleDetailPage({
 
 function SpecRow({ label, value }: { label: string; value: string }) {
   return (
-    <tr className="border-b border-zinc-800 last:border-0">
-      <td className="px-4 py-3 text-zinc-500 w-32">{label}</td>
-      <td className="px-4 py-3 text-zinc-200">{value}</td>
+    <tr className="border-b border-border last:border-0">
+      <td className="px-4 py-3 text-muted-foreground w-32">{label}</td>
+      <td className="px-4 py-3 text-muted-foreground">{value}</td>
     </tr>
   );
 }

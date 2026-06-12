@@ -115,7 +115,7 @@ export default async function NewsDetailPage({
   });
 
   return (
-    <main className="min-h-screen bg-zinc-950">
+    <main className="min-h-screen bg-background">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: articleJsonLd }}
@@ -123,34 +123,34 @@ export default async function NewsDetailPage({
 
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <Link href="/" className="hover:text-zinc-300 transition">
+        <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
+          <Link href="/" className="hover:text-foreground transition">
             首页
           </Link>
           <span>/</span>
-          <Link href="/news" className="hover:text-zinc-300 transition">
+          <Link href="/news" className="hover:text-foreground transition">
             新闻中心
           </Link>
           <span>/</span>
-          <span className="text-zinc-300 line-clamp-1">{article.title}</span>
+          <span className="text-foreground line-clamp-1">{article.title}</span>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8">
           {/* Main Content */}
           <article>
-            <span className="inline-block text-xs font-medium text-blue-400 bg-blue-600/10 px-2 py-0.5 rounded mb-4">
+            <span className="inline-block text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded mb-4">
               {CATEGORY_LABELS[article.category] || article.category}
             </span>
-            <h1 className="text-2xl lg:text-3xl font-bold text-white mb-4">
+            <h1 className="text-2xl lg:text-3xl font-bold text-foreground mb-4">
               {article.title}
             </h1>
-            <div className="flex items-center gap-4 text-sm text-zinc-500 mb-8">
+            <div className="flex items-center gap-4 text-sm text-muted-foreground mb-8">
               {article.author && <span>{article.author}</span>}
               <span>{formatDate(article.publishedAt)}</span>
             </div>
 
             {article.coverImage && (
-              <div className="relative w-full aspect-[16/9] rounded-xl bg-zinc-800 overflow-hidden mb-8">
+              <div className="relative w-full aspect-[16/9] rounded-xl bg-card overflow-hidden mb-8">
                 <Image
                   src={article.coverImage}
                   alt={article.title}
@@ -163,15 +163,15 @@ export default async function NewsDetailPage({
             )}
 
             <div
-              className="prose prose-invert prose-zinc max-w-none
-                prose-headings:text-white prose-headings:font-semibold
-                prose-p:text-zinc-400 prose-p:leading-relaxed
-                prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline
-                prose-strong:text-zinc-200
+              className="prose prose-invert prose-foreground max-w-none
+                prose-headings:text-foreground prose-headings:font-semibold
+                prose-p:text-muted-foreground prose-p:leading-relaxed
+                prose-a:text-primary prose-a:no-underline hover:prose-a:underline
+                prose-strong:text-muted-foreground
                 prose-img:rounded-lg
-                prose-ul:text-zinc-400
-                prose-ol:text-zinc-400
-                prose-blockquote:border-l-blue-500 prose-blockquote:text-zinc-500"
+                prose-ul:text-muted-foreground
+                prose-ol:text-muted-foreground
+                prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
           </article>
@@ -179,8 +179,8 @@ export default async function NewsDetailPage({
           {/* Sidebar */}
           <aside className="space-y-6">
             {related.length > 0 && (
-              <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-5">
-                <h3 className="text-sm font-semibold text-white mb-4">
+              <div className="rounded-xl bg-card border border-border p-5">
+                <h3 className="text-sm font-semibold text-foreground mb-4">
                   相关文章
                 </h3>
                 <div className="space-y-4">
@@ -190,7 +190,7 @@ export default async function NewsDetailPage({
                       href={`/news/${r.slug}`}
                       className="flex gap-3 group"
                     >
-                      <div className="relative w-16 h-16 rounded-lg bg-zinc-800 overflow-hidden flex-shrink-0">
+                      <div className="relative w-16 h-16 rounded-lg bg-card overflow-hidden flex-shrink-0">
                         {r.coverImage ? (
                           <Image
                             src={r.coverImage}
@@ -200,7 +200,7 @@ export default async function NewsDetailPage({
                             sizes="64px"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-zinc-700">
+                          <div className="w-full h-full flex items-center justify-center text-foreground">
                             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                             </svg>
@@ -208,10 +208,10 @@ export default async function NewsDetailPage({
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs text-zinc-400 group-hover:text-blue-400 transition line-clamp-2">
+                        <p className="text-xs text-muted-foreground group-hover:text-primary transition line-clamp-2">
                           {r.title}
                         </p>
-                        <span className="text-xs text-zinc-600">
+                        <span className="text-xs text-muted-foreground">
                           {formatDate(r.publishedAt)}
                         </span>
                       </div>

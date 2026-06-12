@@ -30,7 +30,7 @@ export function AddToCartButton({ productOem }: Props) {
       className={`rounded-lg px-6 py-2.5 text-sm font-semibold transition-colors ${
         added
           ? "bg-green-600 text-white"
-          : "bg-blue-600 text-white hover:bg-blue-700"
+          : "bg-primary text-primary-foreground hover:bg-primary hover:brightness-90"
       }`}
     >
       {added ? "已加入" : "加入购物车"}

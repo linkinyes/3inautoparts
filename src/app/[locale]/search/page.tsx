@@ -35,7 +35,7 @@ export async function generateMetadata({ searchParams }: SearchPageProps): Promi
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div className="py-20 text-center text-zinc-400">加载中...</div>}>
+    <Suspense fallback={<div className="py-20 text-center text-muted-foreground">加载中...</div>}>
       <SearchContent />
     </Suspense>
   );

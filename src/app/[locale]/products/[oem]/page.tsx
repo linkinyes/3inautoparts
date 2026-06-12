@@ -75,15 +75,15 @@ export default async function ProductDetailPage({ params }: Props) {
     <>
     <div className="mx-auto max-w-5xl px-4 py-10">
       {/* Breadcrumb */}
-      <nav className="mb-6 text-sm text-zinc-500">
-        <Link href="/" className="hover:text-blue-600">首页</Link>
+      <nav className="mb-6 text-sm text-muted-foreground">
+        <Link href="/" className="hover:text-primary">首页</Link>
         <span className="mx-2">/</span>
-        <span className="text-zinc-900">{product.name}</span>
+        <span className="text-foreground">{product.name}</span>
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-2">
         {/* Image */}
-        <div className="flex items-center justify-center rounded-2xl bg-zinc-100 p-10">
+        <div className="flex items-center justify-center rounded-2xl bg-muted p-10">
           {product.imageUrl ? (
             <Image
               src={product.imageUrl}
@@ -93,7 +93,7 @@ export default async function ProductDetailPage({ params }: Props) {
               className="max-h-96 w-full rounded-xl object-cover"
             />
           ) : (
-            <svg className="h-32 w-32 text-zinc-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-32 w-32 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           )}
@@ -101,16 +101,16 @@ export default async function ProductDetailPage({ params }: Props) {
 
         {/* Info */}
         <div>
-          <p className="mb-1 text-sm font-medium text-blue-600">
+          <p className="mb-1 text-sm font-medium text-primary">
             {product.brand || "品牌未标注"}
           </p>
-          <h1 className="text-2xl font-bold text-zinc-900">{product.name}</h1>
-          <p className="mt-1 text-sm text-zinc-500">
-            OEM: <span className="font-mono text-zinc-700">{product.oem}</span>
+          <h1 className="text-2xl font-bold text-foreground">{product.name}</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            OEM: <span className="font-mono text-foreground">{product.oem}</span>
           </p>
 
           {product.category && (
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-sm text-muted-foreground">
               分类: {product.category}
             </p>
           )}
@@ -121,7 +121,7 @@ export default async function ProductDetailPage({ params }: Props) {
             </p>
           )}
 
-          <p className="mt-2 text-sm text-zinc-500">
+          <p className="mt-2 text-sm text-muted-foreground">
             库存:{" "}
             <span
               className={
@@ -133,7 +133,7 @@ export default async function ProductDetailPage({ params }: Props) {
           </p>
 
           {product.description && (
-            <p className="mt-4 text-sm leading-relaxed text-zinc-600">
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {product.description}
             </p>
           )}
@@ -143,7 +143,7 @@ export default async function ProductDetailPage({ params }: Props) {
             <AddToCartButton productOem={product.oem} />
             <Link
               href={`/inquiry?oem=${product.oem}`}
-              className="rounded-lg border border-blue-600 px-6 py-2.5 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-50"
+              className="rounded-lg border border-blue-600 px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-blue-50"
             >
               发起询价
             </Link>
@@ -154,26 +154,26 @@ export default async function ProductDetailPage({ params }: Props) {
       {/* Cross References */}
       {product.partCrossReferences.length > 0 && (
         <div className="mt-12">
-          <h2 className="mb-4 text-xl font-bold text-zinc-900">替换件 / 交叉引用</h2>
-          <div className="overflow-hidden rounded-xl border border-zinc-200">
+          <h2 className="mb-4 text-xl font-bold text-foreground">替换件 / 交叉引用</h2>
+          <div className="overflow-hidden rounded-xl border border-border">
             <table className="w-full text-left text-sm">
-              <thead className="bg-zinc-50">
+              <thead className="bg-muted">
                 <tr>
-                  <th className="px-4 py-3 font-medium text-zinc-600">OEM</th>
-                  <th className="px-4 py-3 font-medium text-zinc-600">品牌</th>
-                  <th className="px-4 py-3 font-medium text-zinc-600">描述</th>
-                  <th className="px-4 py-3 font-medium text-zinc-600">兼容性</th>
+                  <th className="px-4 py-3 font-medium text-muted-foreground">OEM</th>
+                  <th className="px-4 py-3 font-medium text-muted-foreground">品牌</th>
+                  <th className="px-4 py-3 font-medium text-muted-foreground">描述</th>
+                  <th className="px-4 py-3 font-medium text-muted-foreground">兼容性</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-border">
                 {product.partCrossReferences.map((ref) => (
-                  <tr key={ref.id} className="hover:bg-zinc-50">
+                  <tr key={ref.id} className="hover:bg-muted">
                     <td className="px-4 py-3 font-mono text-sm">{ref.crossOem}</td>
                     <td className="px-4 py-3">{ref.crossBrand}</td>
-                    <td className="px-4 py-3 text-zinc-600">
+                    <td className="px-4 py-3 text-muted-foreground">
                       {ref.crossDescription || "-"}
                     </td>
-                    <td className="px-4 py-3 text-zinc-600">
+                    <td className="px-4 py-3 text-muted-foreground">
                       {ref.compatibility || "-"}
                     </td>
                   </tr>
@@ -190,7 +190,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <p className="mt-2 text-blue-700">提交询价单，我们将在 24 小时内回复</p>
         <Link
           href={`/inquiry?oem=${product.oem}`}
-          className="mt-4 inline-block rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
+          className="mt-4 inline-block rounded-lg bg-primary px-8 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary hover:brightness-90"
         >
           立即询价
         </Link>

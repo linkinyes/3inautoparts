@@ -23,10 +23,10 @@ export default function AcademyBlock({ articles }: AcademyBlockProps) {
   if (!articles || articles.length === 0) return null;
 
   return (
-    <section className="py-16 px-4 bg-zinc-900">
+    <section className="py-16 px-4 bg-card">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-2xl font-bold text-white mb-2">技术学院</h2>
-        <p className="text-zinc-500 mb-8">新能源汽车技术知识学习与视频教程</p>
+        <h2 className="text-2xl font-bold text-foreground mb-2">技术学院</h2>
+        <p className="text-muted-foreground mb-8">新能源汽车技术知识学习与视频教程</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {academyCategories.map((cat) => {
@@ -37,11 +37,11 @@ export default function AcademyBlock({ articles }: AcademyBlockProps) {
             return (
               <div
                 key={cat.key}
-                className="rounded-xl bg-zinc-800 border border-zinc-700 p-4 hover:border-blue-500/50 transition"
+                className="rounded-xl bg-card border border-border p-4 hover:border-primary/50 transition"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-lg">{cat.icon}</span>
-                  <h3 className="text-sm font-semibold text-white">{cat.label}</h3>
+                  <h3 className="text-sm font-semibold text-foreground">{cat.label}</h3>
                 </div>
                 {catArticles.length > 0 ? (
                   <ul className="space-y-2">
@@ -49,7 +49,7 @@ export default function AcademyBlock({ articles }: AcademyBlockProps) {
                       <li key={a.id}>
                         <Link
                           href={`/news/${a.slug}`}
-                          className="text-xs text-zinc-400 hover:text-blue-400 transition line-clamp-2"
+                          className="text-xs text-muted-foreground hover:text-primary transition line-clamp-2"
                         >
                           {a.title}
                         </Link>
@@ -57,7 +57,7 @@ export default function AcademyBlock({ articles }: AcademyBlockProps) {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-xs text-zinc-600">即将上线</p>
+                  <p className="text-xs text-muted-foreground">即将上线</p>
                 )}
               </div>
             );
@@ -67,7 +67,7 @@ export default function AcademyBlock({ articles }: AcademyBlockProps) {
         <div className="mt-8 text-center">
           <Link
             href="/academy"
-            className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition text-sm"
+            className="inline-flex items-center gap-2 text-primary hover:text-primary transition text-sm"
           >
             进入学院 →
           </Link>

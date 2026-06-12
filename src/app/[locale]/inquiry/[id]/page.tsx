@@ -68,14 +68,14 @@ export default async function InquiryDetailPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-4 py-16">
-        <h1 className="text-2xl font-bold text-white mb-8">询价详情</h1>
+        <h1 className="text-2xl font-bold text-foreground mb-8">询价详情</h1>
 
         {/* Inquiry Info */}
-        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 mb-8">
+        <div className="rounded-2xl bg-card border border-border p-6 mb-8">
           <div className="flex flex-wrap items-center gap-4 mb-4">
-            <span className="text-xs font-mono text-zinc-500">#{inquiry.id.slice(0, 12)}</span>
+            <span className="text-xs font-mono text-muted-foreground">#{inquiry.id.slice(0, 12)}</span>
             <span className="inline-flex text-xs font-medium px-2.5 py-1 rounded-md border bg-amber-900/30 text-amber-400 border-amber-700">
               {statusLabels[inquiry.status] ?? inquiry.status}
             </span>
@@ -84,49 +84,49 @@ export default async function InquiryDetailPage({ params }: Props) {
           <div className="grid grid-cols-2 gap-4 text-sm">
             {inquiry.vin && (
               <div>
-                <dt className="text-zinc-500">VIN</dt>
-                <dd className="font-mono text-zinc-300 mt-0.5">{inquiry.vin}</dd>
+                <dt className="text-muted-foreground">VIN</dt>
+                <dd className="font-mono text-foreground mt-0.5">{inquiry.vin}</dd>
               </div>
             )}
             {inquiry.partOem && (
               <div>
-                <dt className="text-zinc-500">OEM 编号</dt>
-                <dd className="font-mono text-zinc-300 mt-0.5">{inquiry.partOem}</dd>
+                <dt className="text-muted-foreground">OEM 编号</dt>
+                <dd className="font-mono text-foreground mt-0.5">{inquiry.partOem}</dd>
               </div>
             )}
             <div>
-              <dt className="text-zinc-500">数量</dt>
-              <dd className="text-zinc-300 mt-0.5">{inquiry.quantity}</dd>
+              <dt className="text-muted-foreground">数量</dt>
+              <dd className="text-foreground mt-0.5">{inquiry.quantity}</dd>
             </div>
             <div>
-              <dt className="text-zinc-500">提交时间</dt>
-              <dd className="text-zinc-300 mt-0.5">
+              <dt className="text-muted-foreground">提交时间</dt>
+              <dd className="text-foreground mt-0.5">
                 {new Date(inquiry.createdAt).toLocaleString("zh-CN")}
               </dd>
             </div>
           </div>
 
           {inquiry.notes && (
-            <div className="mt-4 pt-4 border-t border-zinc-800">
-              <dt className="text-sm text-zinc-500 mb-1">备注</dt>
-              <dd className="text-sm text-zinc-400">{inquiry.notes}</dd>
+            <div className="mt-4 pt-4 border-t border-border">
+              <dt className="text-sm text-muted-foreground mb-1">备注</dt>
+              <dd className="text-sm text-muted-foreground">{inquiry.notes}</dd>
             </div>
           )}
         </div>
 
         {/* Quotes */}
-        <h2 className="text-xl font-semibold text-white mb-4">
+        <h2 className="text-xl font-semibold text-foreground mb-4">
           报价列表
           {inquiry.quotes.length > 0 && (
-            <span className="ml-2 text-sm font-normal text-zinc-500">
+            <span className="ml-2 text-sm font-normal text-muted-foreground">
               共 {inquiry.quotes.length} 条
             </span>
           )}
         </h2>
 
         {inquiry.quotes.length === 0 && (
-          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-12 text-center">
-            <p className="text-zinc-500">暂无报价，请耐心等待</p>
+          <div className="rounded-2xl bg-card border border-border p-12 text-center">
+            <p className="text-muted-foreground">暂无报价，请耐心等待</p>
           </div>
         )}
 
@@ -135,15 +135,15 @@ export default async function InquiryDetailPage({ params }: Props) {
             {inquiry.quotes.map((quote) => (
               <div
                 key={quote.id}
-                className="rounded-xl bg-zinc-900 border border-zinc-800 p-5"
+                className="rounded-xl bg-card border border-border p-5"
               >
                 <div className="flex items-start justify-between mb-3">
                   <div>
-                    <h3 className="font-medium text-zinc-200">
+                    <h3 className="font-medium text-muted-foreground">
                       {quote.supplier.name}
                     </h3>
                     {quote.supplier.company && (
-                      <p className="text-xs text-zinc-500 mt-0.5">
+                      <p className="text-xs text-muted-foreground mt-0.5">
                         {quote.supplier.company}
                         {quote.supplier.country && ` · ${quote.supplier.country}`}
                       </p>
@@ -157,13 +157,13 @@ export default async function InquiryDetailPage({ params }: Props) {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-400">
+                <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
                   <span>库存: {quote.stockQuantity} 件</span>
                   <span>交期: {quote.leadTimeDays} 天</span>
                 </div>
 
                 {quote.notes && (
-                  <p className="mt-3 pt-3 border-t border-zinc-800 text-sm text-zinc-500">
+                  <p className="mt-3 pt-3 border-t border-border text-sm text-muted-foreground">
                     {quote.notes}
                   </p>
                 )}
@@ -176,7 +176,7 @@ export default async function InquiryDetailPage({ params }: Props) {
         <div className="mt-8">
           <a
             href="/inquiry"
-            className="text-sm text-blue-400 hover:text-blue-300 transition"
+            className="text-sm text-primary hover:text-primary transition"
           >
             ← 返回询价
           </a>

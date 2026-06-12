@@ -124,7 +124,7 @@ export default async function AcademyDetailPage({
   });
 
   return (
-    <main className="min-h-screen bg-zinc-950">
+    <main className="min-h-screen bg-background">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: articleJsonLd }}
@@ -132,16 +132,16 @@ export default async function AcademyDetailPage({
 
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8">
-          <Link href="/" className="hover:text-zinc-300 transition">
+        <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
+          <Link href="/" className="hover:text-foreground transition">
             首页
           </Link>
           <span>/</span>
-          <Link href="/academy" className="hover:text-zinc-300 transition">
+          <Link href="/academy" className="hover:text-foreground transition">
             技术学院
           </Link>
           <span>/</span>
-          <span className="text-zinc-300 line-clamp-1">{article.title}</span>
+          <span className="text-foreground line-clamp-1">{article.title}</span>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8">
@@ -150,16 +150,16 @@ export default async function AcademyDetailPage({
             <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-600/10 px-2 py-0.5 rounded mb-4">
               {emoji} {label}
             </span>
-            <h1 className="text-2xl lg:text-3xl font-bold text-white mb-4">
+            <h1 className="text-2xl lg:text-3xl font-bold text-foreground mb-4">
               {article.title}
             </h1>
-            <div className="flex items-center gap-4 text-sm text-zinc-500 mb-8">
+            <div className="flex items-center gap-4 text-sm text-muted-foreground mb-8">
               {article.author && <span>{article.author}</span>}
               <span>{formatDate(article.publishedAt)}</span>
             </div>
 
             {article.coverImage && (
-              <div className="relative w-full aspect-[16/9] rounded-xl bg-zinc-800 overflow-hidden mb-8">
+              <div className="relative w-full aspect-[16/9] rounded-xl bg-card overflow-hidden mb-8">
                 <Image
                   src={article.coverImage}
                   alt={article.title}
@@ -172,15 +172,15 @@ export default async function AcademyDetailPage({
             )}
 
             <div
-              className="prose prose-invert prose-zinc max-w-none
-                prose-headings:text-white prose-headings:font-semibold
-                prose-p:text-zinc-400 prose-p:leading-relaxed
+              className="prose prose-invert prose-foreground max-w-none
+                prose-headings:text-foreground prose-headings:font-semibold
+                prose-p:text-muted-foreground prose-p:leading-relaxed
                 prose-a:text-emerald-400 prose-a:no-underline hover:prose-a:underline
-                prose-strong:text-zinc-200
+                prose-strong:text-muted-foreground
                 prose-img:rounded-lg
-                prose-ul:text-zinc-400
-                prose-ol:text-zinc-400
-                prose-blockquote:border-l-emerald-500 prose-blockquote:text-zinc-500"
+                prose-ul:text-muted-foreground
+                prose-ol:text-muted-foreground
+                prose-blockquote:border-l-emerald-500 prose-blockquote:text-muted-foreground"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
           </article>
@@ -188,8 +188,8 @@ export default async function AcademyDetailPage({
           {/* Sidebar */}
           <aside className="space-y-6">
             {related.length > 0 && (
-              <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-5">
-                <h3 className="text-sm font-semibold text-white mb-4">
+              <div className="rounded-xl bg-card border border-border p-5">
+                <h3 className="text-sm font-semibold text-foreground mb-4">
                   相关教程
                 </h3>
                 <div className="space-y-4">
@@ -199,7 +199,7 @@ export default async function AcademyDetailPage({
                       href={`/academy/${r.slug}`}
                       className="flex gap-3 group"
                     >
-                      <div className="relative w-16 h-16 rounded-lg bg-zinc-800 overflow-hidden flex-shrink-0">
+                      <div className="relative w-16 h-16 rounded-lg bg-card overflow-hidden flex-shrink-0">
                         {r.coverImage ? (
                           <Image
                             src={r.coverImage}
@@ -215,10 +215,10 @@ export default async function AcademyDetailPage({
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs text-zinc-400 group-hover:text-emerald-400 transition line-clamp-2">
+                        <p className="text-xs text-muted-foreground group-hover:text-emerald-400 transition line-clamp-2">
                           {r.title}
                         </p>
-                        <span className="text-xs text-zinc-600">
+                        <span className="text-xs text-muted-foreground">
                           {formatDate(r.publishedAt)}
                         </span>
                       </div>

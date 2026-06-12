@@ -20,15 +20,15 @@ export const metadata: Metadata = {
 
 export default function InquiryPage() {
   return (
-    <div className="flex flex-col flex-1 bg-zinc-950">
+    <div className="flex flex-col flex-1 bg-background">
       <div className="max-w-2xl mx-auto w-full px-4 py-16">
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-white">在线询价</h1>
-          <p className="mt-3 text-zinc-400">
+          <h1 className="text-3xl font-bold text-foreground">在线询价</h1>
+          <p className="mt-3 text-muted-foreground">
             填写以下信息，我们会尽快为您提供配件报价
           </p>
         </div>
-        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-8">
+        <div className="rounded-2xl bg-card border border-border p-8">
           <InquiryForm />
         </div>
       </div>

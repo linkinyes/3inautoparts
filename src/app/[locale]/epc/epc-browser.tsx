@@ -86,7 +86,7 @@ function TreeNode({
         className={`w-full text-left px-3 py-2 rounded-md text-sm flex items-center gap-1.5 transition-colors ${
           selectedId === node.id
             ? "bg-blue-50 text-blue-700 font-medium"
-            : "text-zinc-700 hover:bg-zinc-100"
+            : "text-foreground hover:bg-muted"
         }`}
         style={{ paddingLeft: `${12 + depth * 16}px` }}
       >
@@ -109,7 +109,7 @@ function TreeNode({
         )}
         {!hasChildren && <span className="w-3.5 shrink-0" />}
         <span className="truncate">{node.groupName}</span>
-        <span className="ml-auto text-xs text-zinc-400 shrink-0">
+        <span className="ml-auto text-xs text-muted-foreground shrink-0">
           {node.mappings.length}
         </span>
       </button>
@@ -134,10 +134,10 @@ function ProductCard({ product }: { product: ProductInfo }) {
   return (
     <a
       href={`/products/${product.oem}`}
-      className="block bg-white border border-zinc-200 rounded-lg p-4 hover:shadow-md hover:border-zinc-300 transition-all"
+      className="block bg-card border border-border rounded-lg p-4 hover:shadow-md hover:border-border transition-all"
     >
       {product.imageUrl && (
-        <div className="aspect-video bg-zinc-100 rounded-md mb-3 overflow-hidden">
+        <div className="aspect-video bg-muted rounded-md mb-3 overflow-hidden">
           <Image
             src={product.imageUrl}
             alt={product.name}
@@ -147,21 +147,21 @@ function ProductCard({ product }: { product: ProductInfo }) {
           />
         </div>
       )}
-      <h4 className="font-medium text-sm text-zinc-900 mb-1 line-clamp-2">
+      <h4 className="font-medium text-sm text-foreground mb-1 line-clamp-2">
         {product.name}
       </h4>
-      <div className="flex items-center gap-2 text-xs text-zinc-500 mb-2">
-        <span className="bg-zinc-100 px-1.5 py-0.5 rounded font-mono text-[11px]">
+      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+        <span className="bg-muted px-1.5 py-0.5 rounded font-mono text-[11px]">
           {product.oem}
         </span>
         {product.brand && (
-          <span className="bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded">
+          <span className="bg-blue-50 text-primary px-1.5 py-0.5 rounded">
             {product.brand}
           </span>
         )}
       </div>
       {product.price != null && (
-        <p className="text-lg font-semibold text-zinc-900">
+        <p className="text-lg font-semibold text-foreground">
           ¥{product.price.toLocaleString()}
         </p>
       )}
@@ -198,14 +198,14 @@ export function EpcBrowser({ groups }: EpcBrowserProps) {
   );
 
   return (
-    <div className="flex h-full min-h-screen bg-zinc-50">
+    <div className="flex h-full min-h-screen bg-muted">
       {/* Left Panel: Tree */}
-      <aside className="w-72 bg-white border-r border-zinc-200 flex flex-col shrink-0">
-        <div className="px-4 py-3 border-b border-zinc-100">
-          <h2 className="font-semibold text-sm text-zinc-900">
+      <aside className="w-72 bg-card border-r border-border flex flex-col shrink-0">
+        <div className="px-4 py-3 border-b border-border">
+          <h2 className="font-semibold text-sm text-foreground">
             EPC 分组浏览
           </h2>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             {totalGroups} 个分组 · {totalProducts} 个产品
           </p>
         </div>
@@ -227,9 +227,9 @@ export function EpcBrowser({ groups }: EpcBrowserProps) {
         {!selectedGroup && (
           <div className="flex items-center justify-center h-full">
             <div className="text-center">
-              <div className="w-16 h-16 bg-zinc-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg
-                  className="w-8 h-8 text-zinc-300"
+                  className="w-8 h-8 text-foreground"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -242,7 +242,7 @@ export function EpcBrowser({ groups }: EpcBrowserProps) {
                   />
                 </svg>
               </div>
-              <p className="text-zinc-400 text-sm">
+              <p className="text-muted-foreground text-sm">
                 从左侧选择分组查看产品
               </p>
             </div>
@@ -252,7 +252,7 @@ export function EpcBrowser({ groups }: EpcBrowserProps) {
         {selectedGroup && (
           <>
             <div className="mb-6">
-              <div className="flex items-center gap-2 text-xs text-zinc-400 mb-1">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
                 {selectedGroup.system}
                 {selectedGroup.subsystem && (
                   <>
@@ -261,16 +261,16 @@ export function EpcBrowser({ groups }: EpcBrowserProps) {
                   </>
                 )}
               </div>
-              <h2 className="text-xl font-semibold text-zinc-900">
+              <h2 className="text-xl font-semibold text-foreground">
                 {selectedGroup.groupName}
               </h2>
-              <p className="text-sm text-zinc-500 mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 {products.length} 个产品
               </p>
             </div>
 
             {products.length === 0 && (
-              <p className="text-zinc-400 text-sm">该分组暂无产品</p>
+              <p className="text-muted-foreground text-sm">该分组暂无产品</p>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
